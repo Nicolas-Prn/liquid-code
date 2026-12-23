@@ -106,7 +106,8 @@
       &.active { background-color: var(--lg-fill) !important; box-shadow: inset 0 0 0 .5px var(--lg-edge) !important; }
     }
 
-    .active-item-indicator { background-color: var(--lg-fill) !important; }
+    .action-item .active-item-indicator { background-color: transparent !important; }
+    .action-item.checked .active-item-indicator { background-color: var(--lg-fill) !important; }
 
     /* Text scrolls under these, so they carry their own lens */
     .sticky-widget, .monaco-tree-sticky-container, .terminal-sticky-scroll {
