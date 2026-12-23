@@ -4,7 +4,7 @@ import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { RELAUNCH_SCRIPT } from '../dist/relaunch.mjs';
+import { RELAUNCH_SCRIPT, relaunchEnvironment } from '../dist/relaunch.mjs';
 
 test('waits for VS Code to exit and retries while macOS refuses to open it', () => {
   const folder = mkdtempSync(join(tmpdir(), 'relaunch-'));
@@ -18,4 +18,9 @@ test('waits for VS Code to exit and retries while macOS refuses to open it', () 
   });
   assert.equal(result.status, 0);
   assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), Array(3).fill('-a /Applications/Some App.app'));
+});
+
+test('does not pass the variables of VS Code to the new instance', () => {
+  const env = { HOME: '/Users/someone', PATH: '/bin', ELECTRON_RUN_AS_NODE: '1', VSCODE_ESM_ENTRYPOINT: 'x' };
+  assert.deepEqual(relaunchEnvironment(env), { HOME: '/Users/someone', PATH: '/bin' });
 });
