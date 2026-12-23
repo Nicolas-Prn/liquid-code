@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import * as vscode from 'vscode';
-import { disableGlass, enableGlass, glassState, isDisabled, refreshRuntime, writeConfig } from './glass';
+import { disableGlass, enableGlass, glassState, isDisabled, isPaused, refreshRuntime, writeConfig } from './glass';
 
 const ENABLED_BEFORE = 'enabledBefore';
 const APP_MANAGEMENT = 'x-apple.systempreferences:com.apple.preference.security?Privacy_AppBundles';
@@ -60,7 +60,11 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   try {
     const state = glassState(appRoot);
     if (isDisabled()) return;
-    if (state === 'current') {
+    if (state === 'current' && isPaused()) {
+      const choice = await vscode.window.showWarningMessage(
+        'Liquid Glass is paused because VS Code did not finish starting twice in a row.', 'Try Again');
+      if (choice) await vscode.commands.executeCommand('liquidGlass.enable');
+    } else if (state === 'current') {
       refreshRuntime(runtimeSource);
       writeConfig(settings().get('clarity', 50));
       await context.globalState.update(ENABLED_BEFORE, true);
