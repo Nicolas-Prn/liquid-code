@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import * as vscode from 'vscode';
+import { RELAUNCH_SCRIPT } from './relaunch';
 import { disableGlass, enableGlass, glassState, isDisabled, isPaused, refreshRuntime, writeConfig } from './glass';
 
 const ENABLED_BEFORE = 'enabledBefore';
@@ -11,8 +12,7 @@ const settings = () => vscode.workspace.getConfiguration('liquidGlass');
 /** Quits VS Code normally, so unsaved work is still protected, and reopens it once it has exited. */
 async function restart(): Promise<void> {
   const app = join(vscode.env.appRoot, '..', '..', '..');
-  const script = 'for _ in $(seq 600); do kill -0 "$1" 2>/dev/null || exec open -a "$2"; sleep 0.2; done';
-  spawn('/bin/sh', ['-c', script, 'sh', String(process.ppid), app], { detached: true, stdio: 'ignore' }).unref();
+  spawn('/bin/sh', ['-c', RELAUNCH_SCRIPT, 'sh', String(process.ppid), app], { detached: true, stdio: 'ignore' }).unref();
   await vscode.commands.executeCommand('workbench.action.quit');
 }
 

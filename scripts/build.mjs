@@ -9,6 +9,7 @@ await Promise.all([
   build({ ...shared, entryPoints: ['src/extension.ts'], outfile: 'dist/extension.js', format: 'cjs', external: ['vscode'] }),
   build({ ...shared, entryPoints: ['src/cli.ts'], outfile: 'dist/cli.mjs', format: 'esm', banner: { js: '#!/usr/bin/env node' } }),
   build({ ...shared, entryPoints: ['src/patch.ts'], outfile: 'dist/patch.mjs', format: 'esm' }),
+  build({ ...shared, entryPoints: ['src/relaunch.ts'], outfile: 'dist/relaunch.mjs', format: 'esm' }),
   build({ ...shared, entryPoints: ['src/runtime/guard.ts'], outfile: 'dist/guard.mjs', format: 'esm' }),
   build({ ...shared, entryPoints: ['src/runtime/tint.ts'], outfile: 'dist/tint.mjs', format: 'esm' }),
   build({ ...shared, entryPoints: ['src/runtime/options.ts'], outfile: 'dist/options.mjs', format: 'esm' }),
