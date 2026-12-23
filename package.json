@@ -1,0 +1,63 @@
+{
+  "name": "liquid-glass",
+  "displayName": "Liquid Glass",
+  "description": "A native-feeling macOS glass theme for VS Code that follows light and dark mode, your wallpaper and whatever is behind the window.",
+  "version": "1.0.0",
+  "publisher": "nicolas-prn",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": { "type": "git", "url": "https://github.com/Nicolas-Prn/liquid-glass-vscode.git" },
+  "bugs": { "url": "https://github.com/Nicolas-Prn/liquid-glass-vscode/issues" },
+  "homepage": "https://github.com/Nicolas-Prn/liquid-glass-vscode#readme",
+  "icon": "media/icon.png",
+  "categories": ["Themes"],
+  "keywords": ["theme", "macos", "liquid glass", "vibrancy", "translucent"],
+  "engines": { "vscode": "^1.120.0" },
+  "extensionKind": ["ui"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "contributes": {
+    "themes": [
+      { "id": "Liquid Glass Light", "label": "Liquid Glass Light", "uiTheme": "vs", "path": "./themes/liquid-glass-light.json" },
+      { "id": "Liquid Glass Dark", "label": "Liquid Glass Dark", "uiTheme": "vs-dark", "path": "./themes/liquid-glass-dark.json" }
+    ],
+    "commands": [
+      { "category": "Liquid Glass", "command": "liquidGlass.enable", "title": "Enable Glass" },
+      { "category": "Liquid Glass", "command": "liquidGlass.disable", "title": "Disable Glass and Restore VS Code" },
+      { "category": "Liquid Glass", "command": "liquidGlass.status", "title": "Show Status" }
+    ],
+    "configuration": {
+      "title": "Liquid Glass",
+      "properties": {
+        "liquidGlass.clarity": {
+          "type": "number", "default": 50, "minimum": 0, "maximum": 100, "scope": "application",
+          "markdownDescription": "How much of what is behind the window shows through, from `0` (nearly solid) to `100` (clearest). Applies immediately."
+        },
+        "liquidGlass.reapplyAfterUpdate": {
+          "type": "boolean", "default": true, "scope": "application",
+          "markdownDescription": "Put the glass back automatically when a VS Code update removes it. One restart is needed for it to show."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "editor.smoothScrolling": true,
+      "editor.cursorBlinking": "smooth",
+      "editor.cursorSmoothCaretAnimation": "on",
+      "workbench.list.smoothScrolling": true,
+      "terminal.integrated.smoothScrolling": true
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-themes.mjs && node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,9 @@
+**
+!dist/**
+!media/icon.png
+!themes/*.json
+!package.json
+!README.md
+!LICENSE
+!NOTICE.md
+!CHANGELOG.md

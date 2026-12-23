@@ -1,0 +1,165 @@
+/*
+ * Layers, from back to front:
+ *   window material (drawn by macOS) > shell > panel cards > editor card > floating overlays
+ * The --lg-*-alpha properties come from src/runtime/tint.ts.
+ */
+@media (prefers-reduced-transparency: no-preference) {
+  html:has(.monaco-workbench[class*="themes-liquid-glass"]:not(.monaco-reduce-transparency)),
+  html:has(.monaco-workbench[class*="themes-liquid-glass"]:not(.monaco-reduce-transparency)) body {
+    background: transparent !important;
+  }
+
+  .monaco-workbench[class*="themes-liquid-glass-light"] {
+    --lg-shell: 242 244 246;
+    --lg-panel: 250 251 252;
+    --lg-editor: 252 252 252;
+    --lg-overlay: 252 252 253;
+    --lg-lift: 1.04;
+    --lg-rim: linear-gradient(155deg, rgb(255 255 255), rgb(255 255 255 / .35) 28%, rgb(255 255 255 / .12) 55%, rgb(255 255 255 / .8));
+    --lg-glow: inset 0 1px 1px rgb(255 255 255 / .9), inset 0 -10px 24px -14px rgb(255 255 255 / .8);
+    --lg-edge: rgb(20 40 70 / .10);
+    --lg-fill: rgb(20 40 70 / .06);
+    --lg-plate-shadow: 0 6px 22px rgb(20 40 70 / .10), 0 1px 3px rgb(20 40 70 / .08);
+    --lg-shadow: 0 18px 50px rgb(20 40 70 / .20), 0 3px 10px rgb(20 40 70 / .08);
+  }
+
+  .monaco-workbench[class*="themes-liquid-glass-dark"] {
+    --lg-shell: 25 26 27;
+    --lg-panel: 25 26 27;
+    --lg-editor: 18 19 20;
+    --lg-overlay: 36 37 39;
+    --lg-lift: 1.12;
+    --lg-rim: linear-gradient(155deg, rgb(255 255 255 / .55), rgb(255 255 255 / .12) 28%, rgb(255 255 255 / .05) 55%, rgb(255 255 255 / .32));
+    --lg-glow: inset 0 1px 1px rgb(255 255 255 / .12), inset 0 -14px 28px -18px rgb(255 255 255 / .16);
+    --lg-edge: rgb(255 255 255 / .07);
+    --lg-fill: rgb(255 255 255 / .06);
+    --lg-plate-shadow: 0 8px 28px rgb(0 0 0 / .28), 0 1px 3px rgb(0 0 0 / .25);
+    --lg-shadow: 0 20px 60px rgb(0 0 0 / .45), 0 4px 12px rgb(0 0 0 / .25);
+  }
+
+  /* :not(#lg) only raises specificity, above the !important backgrounds of VS Code's own modern UI. */
+  .monaco-workbench[class*="themes-liquid-glass"]:not(.monaco-reduce-transparency):not(#lg) {
+    --lg-card-radius: 14px;
+    --lg-overlay-radius: 20px;
+    --lg-lens: blur(14px) saturate(1.8) brightness(var(--lg-lift));
+    --lg-overlay-lens: blur(20px) saturate(1.9) brightness(var(--lg-lift));
+    background: rgb(var(--lg-shell) / var(--lg-shell-alpha)) !important;
+
+    .monaco-grid-view, .monaco-grid-branch-node, .part, .part > .content, .part > .title, .pane, .pane-body, .pane-header:not(:hover),
+    .split-view-view, .monaco-list, .monaco-list-rows, .composite, .composite.title,
+    .editor-group-container, .editor-container, .tabs-and-actions-container, .tabs-container, .breadcrumbs-below-tabs,
+    .monaco-breadcrumbs, .editor-group-container > .title, .title .tabs-breadcrumbs, .minimap,
+    .part.editor .monaco-editor, .part.editor .monaco-editor-background, .part.editor .monaco-editor .margin,
+    .part.panel .monaco-editor, .part.panel .monaco-editor-background, .part.panel .monaco-editor .margin,
+    .xterm, .xterm-viewport, .xterm-scrollable-element, .terminal-wrapper, .terminal-outer-container, .tabs-list-container, .tabs-list,
+    .notebookOverlay, .notebookOverlay .cell-list-container, .notebook-toolbar-container,
+    .settings-editor, .extension-editor, .gettingStartedContainer, .webview.ready {
+      background-color: transparent !important;
+    }
+
+    .part.titlebar, .part.statusbar, .part.activitybar {
+      background-color: transparent !important;
+      box-shadow: none !important;
+      border-color: transparent !important;
+    }
+
+    /* The sidebar and activity bar belong to the shell; the editor and panel are plates resting on it. */
+    .part.sidebar, .part.auxiliarybar, .part.chat, .part.activitybar, .part.panel, .part.editor {
+      border: 0 !important;
+    }
+    .part.sidebar, .part.auxiliarybar, .part.chat, .part.activitybar {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+    .part.auxiliarybar, .part.chat { background-color: rgb(var(--lg-panel) / var(--lg-panel-alpha)) !important; }
+    .part.editor, .part.panel { background-color: rgb(var(--lg-editor) / var(--lg-editor-alpha)) !important; }
+    .part.editor, .part.panel, .part.auxiliarybar, .part.chat {
+      border-radius: var(--lg-card-radius) !important;
+      box-shadow: var(--lg-plate-shadow) !important;
+    }
+
+    /* Light catches the edge of every piece of glass, brightest where it falls from the top left */
+    .part.editor::after, .part.panel::after, .part.auxiliarybar::after, .part.chat::after,
+    .quick-input-widget::after, .notification-toast::after, .monaco-dialog-box::after, .editor-widget.find-widget::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: var(--lg-rim);
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+
+    /* Tabs become quiet capsules */
+    .part.editor .tabs-container > .tab {
+      border: 0 !important;
+      box-shadow: none !important;
+      background-color: transparent !important;
+      transition: background-color .18s ease;
+      &::before, &::after, .tab-border-top-container, .tab-border-bottom-container { display: none !important; }
+      &:hover { background-color: var(--lg-fill) !important; }
+      &.active { background-color: var(--lg-fill) !important; box-shadow: inset 0 0 0 .5px var(--lg-edge) !important; }
+    }
+
+    /* Text scrolls under these, so they carry their own lens */
+    .sticky-widget, .monaco-tree-sticky-container, .terminal-sticky-scroll {
+      background-color: rgb(var(--lg-editor) / .72) !important;
+      backdrop-filter: var(--lg-lens);
+      box-shadow: none !important;
+      .sticky-widget-line-numbers, .sticky-widget-lines-scrollable, .sticky-line-content, .monaco-list-row:not(:hover) {
+        background-color: transparent !important;
+      }
+    }
+
+    /* Floating overlays */
+    :is(.quick-input-widget, .editor-widget.find-widget, .suggest-widget, .suggest-details, .monaco-hover,
+    .monaco-dialog-box, .notification-toast, .notifications-center, .parameter-hints-widget, .rename-box,
+    .context-view .monaco-menu, .monaco-select-box-dropdown-container, .debug-toolbar, .action-widget) {
+      background-color: rgb(var(--lg-overlay) / var(--lg-overlay-alpha)) !important;
+      backdrop-filter: var(--lg-overlay-lens) !important;
+      border: .5px solid var(--lg-edge) !important;
+      box-shadow: var(--lg-glow), var(--lg-shadow) !important;
+    }
+    .quick-input-widget, .monaco-dialog-box, .notification-toast, .notifications-center {
+      border-radius: var(--lg-overlay-radius) !important;
+    }
+    .suggest-widget, .suggest-details, .monaco-hover, .editor-widget.find-widget, .parameter-hints-widget,
+    .context-view .monaco-menu, .monaco-select-box-dropdown-container, .debug-toolbar, .action-widget {
+      border-radius: 11px !important;
+    }
+    .quick-input-widget, .suggest-widget, .notifications-center, .notification-toast, .monaco-hover {
+      .monaco-list, .monaco-list-rows, .quick-input-header, .quick-input-titlebar, .notifications-list-container,
+      .notifications-center-header, .notification-list-item, .monaco-editor, .monaco-editor-background, .tree {
+        background-color: transparent !important;
+      }
+    }
+    .quick-input-list .monaco-list-row, .suggest-widget .monaco-list-row { border-radius: 8px; }
+
+    /* Fields sit inside the glass */
+    .monaco-inputbox, .command-center .command-center-center, .search-container .monaco-inputbox, .suggest-input-container {
+      background-color: var(--lg-fill) !important;
+      border-color: var(--lg-edge) !important;
+      border-radius: 8px !important;
+    }
+    .command-center .command-center-center { border-radius: 999px !important; }
+  }
+}
+
+/* Motion, short and without overshoot, only when macOS and VS Code allow it */
+@media (prefers-reduced-motion: no-preference) {
+  .monaco-workbench.monaco-enable-motion[class*="themes-liquid-glass"] {
+    .quick-input-widget { animation: lg-drop .22s cubic-bezier(.2, .9, .25, 1); }
+    .editor-widget.find-widget.visible { animation: lg-fade .16s ease-out; }
+    .monaco-hover:not(.hidden), .suggest-widget.visible, .parameter-hints-widget.visible { animation: lg-fade .12s ease-out; }
+    .monaco-list-row, .action-label, .statusbar-item, .monaco-button { transition: background-color .14s ease, color .14s ease; }
+  }
+}
+
+@keyframes lg-drop {
+  from { opacity: 0; scale: .975; translate: 0 -8px; }
+}
+@keyframes lg-fade {
+  from { opacity: 0; }
+}
