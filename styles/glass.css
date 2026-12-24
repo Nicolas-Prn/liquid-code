@@ -180,6 +180,9 @@
     .quick-input-widget, .monaco-dialog-box, .notification-toast, .notifications-center {
       border-radius: var(--lg-overlay-radius) !important;
     }
+    /* VS Code draws a frame around these, with a shadow or frosting of its own, so it needs the same corners as the glass inside */
+    .monaco-dialog-modal-block .dialog-shadow, .modal-editor-shadow { border-radius: var(--lg-overlay-radius) !important; }
+    .monaco-resizable-hover, .context-view-menu-motion, .monaco-menu-container > .monaco-scrollable-element { border-radius: 11px !important; }
     /* Once closed, this one waits just above the editor, where its shadow would still show */
     .editor-widget.find-widget:not(.visible) { box-shadow: none !important; }
     .suggest-widget, .suggest-details, .monaco-hover, .editor-widget.find-widget, .parameter-hints-widget,
@@ -212,6 +215,7 @@
     .settings-editor .settings-toc-container .monaco-list-row.selected { background-color: var(--lg-fill) !important; border-radius: 8px; }
 
     /* Fields sit inside the glass */
+    .monaco-findInput { border-radius: 8px !important; }
     .monaco-inputbox, .command-center .command-center-center, .search-container .monaco-inputbox, .suggest-input-container {
       background-color: var(--lg-fill) !important;
       border-color: var(--lg-edge) !important;

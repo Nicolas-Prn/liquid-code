@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- Dialogs, menus, the settings window and search fields no longer show a second, tighter set of corners behind their own.
+
 ## 1.3.1
 
 - Liquid Code is now under the MIT + No Claude licence (MITNC-1.0), across its whole history. The syntax themes from Ayu and VS Code stay under the MIT licence.
