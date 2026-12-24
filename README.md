@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Liquid Code: VS Code over a colourful desktop, half in light mode and half in dark mode" width="100%">
+  <img src="docs/images/banner.png" alt="Liquid Code: VS Code over the coast of Big Sur, by day in light mode and by night in dark mode" width="100%">
 </p>
 
 <p align="center">
