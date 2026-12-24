@@ -20,3 +20,19 @@ for (const [name, source] of [['light', 'ayu-light.json'], ['dark', '2026-dark.j
     }
   });
 }
+
+const luminance = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4));
+  return .2126 * r + .7152 * g + .0722 * b;
+};
+const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + .05) / (Math.min(luminance(a), luminance(b)) + .05);
+
+for (const name of ['light', 'dark']) {
+  test(`${name} keeps links, badges and buttons readable`, () => {
+    const { colors } = theme(name);
+    assert.ok(contrast(colors['textLink.foreground'], colors['editor.background']) >= 4.5, 'links');
+    for (const part of ['button', 'badge', 'activityBarBadge']) {
+      assert.ok(contrast(colors[`${part}.foreground`], colors[`${part}.background`]) >= 4.4, part);
+    }
+  });
+}

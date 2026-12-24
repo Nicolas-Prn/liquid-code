@@ -30,7 +30,7 @@ The command palette, search box, menus and settings float above the code as thic
 
 You need macOS and VS Code 1.120 or later. Liquid Code is tested on VS Code 1.151 with macOS 27 on Apple silicon.
 
-1. Download `liquid-code-1.2.0.vsix` from the [latest release](https://github.com/Nicolas-Prn/liquid-code/releases/latest).
+1. Download `liquid-code-1.2.1.vsix` from the [latest release](https://github.com/Nicolas-Prn/liquid-code/releases/latest).
 2. In VS Code, run **Extensions: Install from VSIX…** from the command palette and pick the file.
 3. Accept the offer to enable the glass, or run **Liquid Code: Enable Glass**, then restart VS Code.
 

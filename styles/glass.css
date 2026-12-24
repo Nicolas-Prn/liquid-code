@@ -24,7 +24,7 @@
     --lg-edge: rgb(20 40 70 / .10);
     --lg-fill: rgb(20 40 70 / .06);
     --lg-cell: rgb(255 255 255 / .34);
-    --lg-plate-shadow: 0 6px 22px rgb(20 40 70 / .10), 0 1px 3px rgb(20 40 70 / .08);
+    --lg-plate-shadow: 0 1px 3px rgb(20 40 70 / .12);
     --lg-shadow: 0 18px 50px rgb(20 40 70 / .20), 0 3px 10px rgb(20 40 70 / .08);
   }
 
@@ -40,7 +40,7 @@
     --lg-edge: rgb(255 255 255 / .07);
     --lg-fill: rgb(255 255 255 / .09);
     --lg-cell: rgb(0 0 0 / .2);
-    --lg-plate-shadow: 0 8px 28px rgb(0 0 0 / .28), 0 1px 3px rgb(0 0 0 / .25);
+    --lg-plate-shadow: 0 1px 3px rgb(0 0 0 / .3);
     --lg-shadow: 0 20px 60px rgb(0 0 0 / .45), 0 4px 12px rgb(0 0 0 / .25);
   }
 
@@ -80,20 +80,32 @@
     }
     .part.auxiliarybar, .part.chat { background-color: rgb(var(--lg-panel) / var(--lg-panel-alpha)) !important; }
     .part.editor, .part.panel { background-color: rgb(var(--lg-editor) / var(--lg-editor-alpha)) !important; }
+    /* VS Code cuts everything 4px around a card, so a wider shadow would end in a visible rectangle. */
     .part.editor, .part.panel, .part.auxiliarybar, .part.chat {
       border-radius: var(--lg-card-radius) !important;
       box-shadow: var(--lg-plate-shadow) !important;
     }
+    /* Not positioned in every theme, which would let the rim below spread to the parent. */
+    .part.editor:not(.modal-editor-part), .part.chat { position: relative !important; }
+
+    /* VS Code fills the corners of its own, smaller radius with these. */
+    .pane-composite-part::before, .part.sidebar::after { display: none !important; }
 
     /* Light catches the edge of every piece of glass, brightest where it falls from the top left */
     .part.editor::after, .part.panel::after, .part.auxiliarybar::after, .part.chat::after,
     .quick-input-widget::after, .notification-toast::after, .monaco-dialog-box::after, .editor-widget.find-widget::after {
       content: "";
-      position: absolute;
-      inset: 0;
+      position: absolute !important;
+      inset: 0 !important;
+      width: auto !important;
+      height: auto !important;
+      box-sizing: border-box !important;
       z-index: 20;
       padding: 1px;
-      border-radius: inherit;
+      border: 0 !important;
+      border-radius: inherit !important;
+      clip-path: none !important;
+      translate: none !important;
       pointer-events: none;
       background: var(--lg-rim);
       mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -105,18 +117,42 @@
       .cell-statusbar-container { background-color: transparent !important; }
       .code-cell-row .cell-editor-part { background-color: var(--lg-cell) !important; border-radius: 10px; }
     }
+    .notebookOverlay .cell-title-toolbar {
+      background-color: rgb(var(--lg-overlay) / var(--lg-overlay-alpha)) !important;
+      backdrop-filter: var(--lg-lens);
+      border: .5px solid var(--lg-edge) !important;
+      border-radius: 8px !important;
+    }
     .breadcrumbs-editor-type { background-color: transparent !important; }
 
-    /* Tabs become quiet capsules */
+    /* Tabs become quiet capsules, concentric with the card that holds them */
     .part.editor .tabs-container > .tab {
+      padding-left: 12px;
       border: 0 !important;
       box-shadow: none !important;
       background-color: transparent !important;
-      transition: background-color .18s ease;
-      .tab-fill { background-color: transparent !important; }
-      &::before, &::after, .tab-border-top-container, .tab-border-bottom-container { display: none !important; }
-      &:hover { background-color: var(--lg-fill) !important; }
-      &.active { background-color: var(--lg-fill) !important; box-shadow: inset 0 0 0 .5px var(--lg-edge) !important; }
+      .tab-fill {
+        inset: 4px 2px 4px 4px !important;
+        width: auto !important;
+        height: auto !important;
+        border-radius: calc(var(--lg-card-radius) - 4px) !important;
+        background-color: transparent !important;
+        transition: background-color .18s ease;
+      }
+      &::before, &::after, .tab-fill::before, .tab-fill::after,
+      .tab-border-top-container, .tab-border-bottom-container, .tab-connected-edge { display: none !important; }
+      &:hover .tab-fill { background-color: var(--lg-fill) !important; }
+      &.active .tab-fill { background-color: var(--lg-fill) !important; box-shadow: inset 0 0 0 .5px var(--lg-edge) !important; }
+    }
+    .pane-composite-part > .composite.title { background-image: none !important; box-shadow: none !important; }
+    .pane-composite-part > .composite.title .action-item {
+      .tab-connected-edge, .active-item-indicator::before, .active-item-indicator::after { display: none !important; }
+      .active-item-indicator {
+        inset: 4px 3px !important;
+        width: auto !important;
+        height: auto !important;
+        border-radius: calc(var(--lg-card-radius) - 4px) !important;
+      }
     }
 
     .action-item .active-item-indicator { background-color: transparent !important; }
@@ -144,6 +180,8 @@
     .quick-input-widget, .monaco-dialog-box, .notification-toast, .notifications-center {
       border-radius: var(--lg-overlay-radius) !important;
     }
+    /* Once closed, this one waits just above the editor, where its shadow would still show */
+    .editor-widget.find-widget:not(.visible) { box-shadow: none !important; }
     .suggest-widget, .suggest-details, .monaco-hover, .editor-widget.find-widget, .parameter-hints-widget,
     .context-view .monaco-menu, .monaco-select-box-dropdown-container, .debug-toolbar, .action-widget {
       border-radius: 11px !important;
@@ -154,16 +192,22 @@
         background-color: transparent !important;
       }
     }
+    /* Small text that can land on the bare sidebar needs more body, for the same reason as the floating window below */
+    :is(.monaco-hover, .suggest-widget, .suggest-details, .parameter-hints-widget, .rename-box, .action-widget,
+    .context-view .monaco-menu, .monaco-select-box-dropdown-container) { background-color: rgb(var(--lg-overlay) / .9) !important; }
     .quick-input-list .monaco-list-row, .suggest-widget .monaco-list-row { border-radius: 8px; }
 
-    /* Settings and other editors that open in a floating window over the workbench */
+    /*
+     * Settings and other editors that open in a floating window over the workbench. Nearly solid: the page behind
+     * is transparent, so a backdrop blur is painted over the sharp text instead of replacing it.
+     */
     .monaco-modal-editor-block { background-color: rgb(0 0 0 / var(--lg-dim)) !important; }
     .part.editor.modal-editor-part {
       border-radius: var(--lg-overlay-radius) !important;
-      background-color: rgb(var(--lg-overlay) / var(--lg-overlay-alpha)) !important;
-      backdrop-filter: var(--lg-overlay-lens) !important;
+      background-color: rgb(var(--lg-overlay) / .96) !important;
       box-shadow: var(--lg-glow), var(--lg-shadow) !important;
     }
+    .modal-editor-header, .part.editor.modal-editor-part .editor-group-container > .title { background: transparent !important; }
     .settings-editor .monaco-list-row { background-color: transparent !important; }
     .settings-editor .settings-toc-container .monaco-list-row.selected { background-color: var(--lg-fill) !important; border-radius: 8px; }
 
@@ -174,6 +218,26 @@
       border-radius: 8px !important;
     }
     .command-center .command-center-center { border-radius: 999px !important; }
+    .monaco-select-box { background-color: var(--lg-fill) !important; border-color: var(--lg-edge) !important; border-radius: 8px !important; }
+    .notebook-toolbar-container .action-item { background-color: transparent !important; }
+    /* "+ Code" and "+ Markdown", shown between two cells */
+    :is(.cell-list-top-cell-toolbar-container, .cell-bottom-toolbar-container) .action-item {
+      background-color: rgb(var(--lg-overlay) / .9) !important;
+      border-color: var(--lg-edge) !important;
+      border-radius: 8px !important;
+      overflow: hidden;
+    }
+
+    /* Scrollbars are floating pills, so they never square off a rounded card */
+    .monaco-scrollable-element > .scrollbar > .slider {
+      box-sizing: border-box;
+      border: 3px solid transparent;
+      border-radius: 99px;
+      background-clip: padding-box;
+    }
+
+    /* Views without a list take the focus as a whole, which drew a square frame around the sidebar */
+    .pane-body, .welcome-view, .welcome-view-content { outline-color: var(--lg-edge) !important; border-radius: 8px; }
   }
 }
 

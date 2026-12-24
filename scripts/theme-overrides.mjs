@@ -8,6 +8,17 @@ export const overrides = {
     // Ayu's interface text is about half transparent, which is too faint over glass.
     'foreground': '#021a3cb0',
     'icon.foreground': '#021a3ca8',
+    // Ayu's orange is an accent, not a text colour: links, badges and buttons need darker text over glass.
+    'textLink.foreground': '#8f4300',
+    'textLink.activeForeground': '#743600',
+    'button.foreground': '#3d2300',
+    'button.border': '#00000000',
+    'badge.background': '#f29718',
+    'badge.foreground': '#3d2300',
+    'activityBarBadge.foreground': '#3d2300',
+    'profileBadge.foreground': '#3d2300',
+    'dropdown.foreground': '#021a3cb0',
+    'input.placeholderForeground': '#021a3c8c',
     'descriptionForeground': '#021a3c96',
     'sideBar.foreground': '#021a3ce6',
     'sideBarTitle.foreground': '#021a3ce6',
@@ -45,6 +56,7 @@ export const overrides = {
     'statusBarItem.remoteForeground': '#021a3cdc',
   },
   dark: {
+    'input.placeholderForeground': '#9A9A9A',
     'sideBar.foreground': '#E2E2E2',
     'sideBarTitle.foreground': '#E2E2E2',
     'sideBarSectionHeader.foreground': '#E2E2E2',

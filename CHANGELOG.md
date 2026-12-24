@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1
+
+- Clean corners everywhere: no square shadow around the cards, no double outline in dark mode, no leftover from VS Code's own smaller corners.
+- Active tabs are rounded capsules, and the terminal header is glass like the rest.
+- Settings and other floating windows no longer let the text behind them show through.
+- Links, badges, buttons and placeholders are readable in light mode.
+- Scrollbars are floating pills. Dropdowns, notebook toolbars and the "+ Code" buttons match the glass.
+
 ## 1.2.0
 
 - The Dock icon follows the light or dark appearance while VS Code runs. Set `liquidCode.dockIcon` to `false` to keep the VS Code icon.
