@@ -1,4 +1,4 @@
-import electron, { BrowserWindow as NativeBrowserWindow } from 'electron';
+import electron, { BrowserWindow as NativeBrowserWindow, nativeTheme } from 'electron';
 import { glassOptions, type WindowOptions } from './options';
 
 /**
@@ -8,7 +8,7 @@ import { glassOptions, type WindowOptions } from './options';
 export * from 'electron';
 
 export const BrowserWindow = new Proxy(NativeBrowserWindow, {
-  construct: (target, [options]: [WindowOptions?]) => new target(glassOptions(options)),
+  construct: (target, [options]: [WindowOptions?]) => new target(glassOptions(options, nativeTheme.shouldUseDarkColors)),
 });
 
 export default new Proxy(electron, {

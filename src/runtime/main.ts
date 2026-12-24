@@ -4,7 +4,7 @@ import { registerHooks } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StartGuard } from './guard';
-import { glassOpenHandler } from './options';
+import { glassOpenHandler, materialFor } from './options';
 import { parseConfig, tintCss } from './tint';
 
 /**
@@ -64,10 +64,18 @@ async function style(window: BrowserWindow): Promise<void> {
 const styleSafely = (window: BrowserWindow): void => void style(window).catch(() => {});
 
 function follow(window: BrowserWindow): void {
-  const makeSolid = holdTransparency(window);
+  const dark = (): boolean => nativeTheme.shouldUseDarkColors;
+  const useMaterial = (): void => window.setVibrancy(materialFor(dark()));
+  const release = holdTransparency(window);
+  const makeSolid = (): void => {
+    nativeTheme.off('updated', useMaterial);
+    release();
+  };
+  nativeTheme.on('updated', useMaterial);
+  window.once('closed', () => nativeTheme.off('updated', useMaterial));
   const { webContents } = window;
   const setWindowOpenHandler = webContents.setWindowOpenHandler.bind(webContents);
-  webContents.setWindowOpenHandler = handler => setWindowOpenHandler(glassOpenHandler(handler));
+  webContents.setWindowOpenHandler = handler => setWindowOpenHandler(glassOpenHandler(handler, dark));
   webContents.on('dom-ready', () => {
     injected.delete(window);
     if (isWorkbench(window)) styleSafely(window);

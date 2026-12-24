@@ -9,7 +9,7 @@ export const DEFAULT_CONFIG: GlassConfig = { clarity: 50 };
  * that code stays legible; the shell is almost bare so that light and colour come through.
  */
 const RANGES = {
-  light: { shell: [0.85, 0.12, 0], panel: [0.9, 0.2, 0.04], editor: [0.96, 0.7, 0.45], overlay: [0.95, 0.6, 0.42] },
+  light: { shell: [0.85, 0.05, 0], panel: [0.9, 0.2, 0.04], editor: [0.96, 0.5, 0.25], overlay: [0.95, 0.6, 0.42] },
   dark: { shell: [0.85, 0.26, 0], panel: [0.9, 0.2, 0.04], editor: [0.95, 0.62, 0.4], overlay: [0.95, 0.56, 0.38] },
 } as const;
 

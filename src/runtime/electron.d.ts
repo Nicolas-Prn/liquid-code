@@ -12,11 +12,16 @@ declare module 'electron' {
     static getAllWindows(): BrowserWindow[];
     webContents: WebContents;
     isDestroyed(): boolean;
+    once(event: 'closed', listener: () => void): void;
     setVibrancy(material: string | null): void;
     setBackgroundColor(color: string): void;
   }
   export const app: { on(event: 'browser-window-created', listener: (event: unknown, window: BrowserWindow) => void): void };
-  export const nativeTheme: { readonly shouldUseDarkColors: boolean };
+  export const nativeTheme: {
+    readonly shouldUseDarkColors: boolean;
+    on(event: 'updated', listener: () => void): void;
+    off(event: 'updated', listener: () => void): void;
+  };
   const electron: object;
   export default electron;
 }

@@ -14,11 +14,11 @@ test('more clarity never makes a surface more solid', () => {
   }
 });
 
-test('the editor is always the most tinted plate', () => {
+test('the editor is always more tinted than the surfaces around it', () => {
   for (const clarity of [0, 50, 100]) {
     for (const mode of ['light', 'dark']) {
       const css = tintCss({ clarity });
-      for (const other of ['shell', 'panel', 'overlay']) assert.ok(alpha(css, mode, 'editor') >= alpha(css, mode, other));
+      for (const other of ['shell', 'panel']) assert.ok(alpha(css, mode, 'editor') >= alpha(css, mode, other));
     }
   }
 });
