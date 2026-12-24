@@ -4,8 +4,11 @@
  * The --lg-*-alpha properties come from src/runtime/tint.ts.
  */
 @media (prefers-reduced-transparency: no-preference) {
-  html:has(.monaco-workbench[class*="themes-liquid-glass"]:not(.monaco-reduce-transparency)),
-  html:has(.monaco-workbench[class*="themes-liquid-glass"]:not(.monaco-reduce-transparency)) body {
+  /*
+   * Unscoped on purpose: every other theme paints an opaque workbench over the page. Scoping this with
+   * :has() makes the browser recompute hundreds of elements for each line that scrolls into view.
+   */
+  html, body {
     background: transparent !important;
   }
 
@@ -20,6 +23,7 @@
     --lg-glow: inset 0 1px 1px rgb(255 255 255 / .9), inset 0 -10px 24px -14px rgb(255 255 255 / .8);
     --lg-edge: rgb(20 40 70 / .10);
     --lg-fill: rgb(20 40 70 / .06);
+    --lg-cell: rgb(255 255 255 / .34);
     --lg-plate-shadow: 0 6px 22px rgb(20 40 70 / .10), 0 1px 3px rgb(20 40 70 / .08);
     --lg-shadow: 0 18px 50px rgb(20 40 70 / .20), 0 3px 10px rgb(20 40 70 / .08);
   }
@@ -35,6 +39,7 @@
     --lg-glow: inset 0 1px 1px rgb(255 255 255 / .12), inset 0 -14px 28px -18px rgb(255 255 255 / .16);
     --lg-edge: rgb(255 255 255 / .07);
     --lg-fill: rgb(255 255 255 / .09);
+    --lg-cell: rgb(0 0 0 / .2);
     --lg-plate-shadow: 0 8px 28px rgb(0 0 0 / .28), 0 1px 3px rgb(0 0 0 / .25);
     --lg-shadow: 0 20px 60px rgb(0 0 0 / .45), 0 4px 12px rgb(0 0 0 / .25);
   }
@@ -93,6 +98,14 @@
       background: var(--lg-rim);
       mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     }
+
+    /* Notebook cells are thin panes on the editor's glass */
+    .notebookOverlay {
+      .monaco-list-row, .cell .monaco-editor, .cell .monaco-editor-background, .cell .margin, .cell .margin-view-overlays,
+      .cell-statusbar-container { background-color: transparent !important; }
+      .code-cell-row .cell-editor-part { background-color: var(--lg-cell) !important; border-radius: 10px; }
+    }
+    .breadcrumbs-editor-type { background-color: transparent !important; }
 
     /* Tabs become quiet capsules */
     .part.editor .tabs-container > .tab {
