@@ -44,6 +44,45 @@ To follow the system appearance, add this to your settings:
 "workbench.preferredDarkColorTheme": "Liquid Code Dark"
 ```
 
+### Let an AI agent install it
+
+If you use an agent that can run commands on your Mac, such as Claude Code, Codex or Cursor, paste this prompt. It asks before it changes anything, and leaves the restart to you.
+
+```text
+Install Liquid Code on my Mac. It is an unofficial mod that makes the VS Code window translucent:
+https://github.com/Nicolas-Prn/liquid-code
+
+Talk to me in my language, in plain words.
+
+1. Read the README first. Then tell me what the mod changes and how to undo it, ask whether I want
+   the glass and whether VS Code should follow the light and dark mode of macOS, and wait for my answer.
+2. Check that this is a Mac and that "/Applications/Visual Studio Code.app" is version 1.120 or later.
+   If VS Code is somewhere else, ask me where. If it is missing or too old, stop and tell me.
+3. Get the latest release from https://api.github.com/repos/Nicolas-Prn/liquid-code/releases/latest
+   Download its .vsix file to a temporary folder and check it against the sha256 "digest" given there.
+   If they differ, stop.
+4. Install the file:
+   "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" --install-extension <file>
+5. Skip this step and step 7 if I only want the colours. Otherwise, enable the glass
+   with the tool that comes with the extension. It runs on VS Code's own Node:
+   ELECTRON_RUN_AS_NODE=1 "/Applications/Visual Studio Code.app/Contents/MacOS/Code" \
+     ~/.vscode/extensions/nicolas-prn.liquid-code-<version>/dist/cli.mjs enable
+   If VS Code is somewhere else, add: --app "<path to Visual Studio Code.app>"
+   If macOS denies access, ask me to allow your app in System Settings > Privacy & Security >
+   App Management, then try again. Do not use sudo and do not work around the protection.
+6. Set the theme in "~/Library/Application Support/Code/User/settings.json". Back the file up first,
+   and keep my other settings and comments.
+   To follow macOS: "window.autoDetectColorScheme": true,
+   "workbench.preferredLightColorTheme": "Liquid Code Light",
+   "workbench.preferredDarkColorTheme": "Liquid Code Dark"
+   Otherwise set "workbench.colorTheme" to the one of these two themes that I choose.
+7. Run the command from step 5 with "status" instead of "enable". It should say "patch current".
+8. Do not quit VS Code yourself. Ask me to save my work, quit it with Cmd+Q and open it again.
+
+Finish with what you changed, and remind me how to go back: run "Liquid Code: Disable Glass and
+Restore VS Code" from the command palette, before uninstalling the extension.
+```
+
 ## Settings
 
 | Setting | Default | What it does |
