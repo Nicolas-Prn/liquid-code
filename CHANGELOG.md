@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 - The Dock icon follows the light or dark appearance while VS Code runs. Set `liquidCode.dockIcon` to `false` to keep the VS Code icon.
 
