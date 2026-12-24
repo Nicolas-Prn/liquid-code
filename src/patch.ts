@@ -75,5 +75,5 @@ export function removePatch(appRoot: string): boolean {
 export function installRuntime(sourceDir: string, runtimeEntry: string): void {
   const target = dirname(runtimeEntry);
   mkdirSync(target, { recursive: true });
-  for (const file of ['glass.css', 'electron-shim.mjs', 'main.mjs']) copyFileSync(join(sourceDir, file), join(target, file));
+  for (const file of ['glass.css', 'dock-light.png', 'dock-dark.png', 'electron-shim.mjs', 'main.mjs']) copyFileSync(join(sourceDir, file), join(target, file));
 }

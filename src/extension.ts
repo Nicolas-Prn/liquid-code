@@ -8,6 +8,7 @@ const ENABLED_BEFORE = 'enabledBefore';
 const APP_MANAGEMENT = 'x-apple.systempreferences:com.apple.preference.security?Privacy_AppBundles';
 
 const settings = () => vscode.workspace.getConfiguration('liquidCode');
+const currentConfig = () => ({ clarity: settings().get('clarity', 50), dockIcon: settings().get('dockIcon', true) });
 
 /** Quits VS Code normally, so unsaved work is still protected, and reopens it once it has exited. */
 async function restart(): Promise<void> {
@@ -38,7 +39,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   command('liquidCode.enable', async () => {
     const needsRestart = enableGlass(appRoot, runtimeSource);
-    writeConfig(settings().get('clarity', 50));
+    writeConfig(currentConfig());
     await context.globalState.update(ENABLED_BEFORE, true);
     if (needsRestart) await offerRestart('Glass is ready. Restart VS Code to see it.');
     else void vscode.window.showInformationMessage('Glass is already enabled.');
@@ -54,8 +55,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   if (process.platform !== 'darwin') return;
 
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
-    if (event.affectsConfiguration('liquidCode.clarity') && glassState(appRoot) !== 'absent') {
-      writeConfig(settings().get('clarity', 50));
+    if ((event.affectsConfiguration('liquidCode.clarity') || event.affectsConfiguration('liquidCode.dockIcon')) && glassState(appRoot) !== 'absent') {
+      writeConfig(currentConfig());
     }
   }));
 
@@ -68,12 +69,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       if (choice) await vscode.commands.executeCommand('liquidCode.enable');
     } else if (state === 'current') {
       refreshRuntime(runtimeSource);
-      writeConfig(settings().get('clarity', 50));
+      writeConfig(currentConfig());
       await context.globalState.update(ENABLED_BEFORE, true);
     } else if (state === 'outdated' || context.globalState.get(ENABLED_BEFORE)) {
       if (!settings().get('reapplyAfterUpdate', true)) return;
       enableGlass(appRoot, runtimeSource);
-      writeConfig(settings().get('clarity', 50));
+      writeConfig(currentConfig());
       void offerRestart('VS Code was updated and the glass is back in place. Restart when it suits you to see it.');
     } else if (!context.globalState.get('welcomed')) {
       await context.globalState.update('welcomed', true);

@@ -33,6 +33,10 @@
           "type": "number", "default": 50, "minimum": 0, "maximum": 100, "scope": "application",
           "markdownDescription": "How much of what is behind the window shows through, from `0` (nearly solid) to `100` (clearest). Applies immediately."
         },
+        "liquidCode.dockIcon": {
+          "type": "boolean", "default": true, "scope": "application",
+          "markdownDescription": "Show the Liquid Code icon in the Dock while VS Code runs, in a light or dark version that follows the appearance. Applies immediately. Turn it off to keep the VS Code icon."
+        },
         "liquidCode.reapplyAfterUpdate": {
           "type": "boolean", "default": true, "scope": "application",
           "markdownDescription": "Put the glass back automatically when a VS Code update removes it. One restart is needed for it to show."

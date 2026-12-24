@@ -17,3 +17,4 @@ await Promise.all([
   build({ ...shared, entryPoints: ['src/runtime/main.ts'], outfile: 'dist/runtime/main.mjs', format: 'esm', external: ['electron'] }),
 ]);
 cpSync('styles/glass.css', 'dist/runtime/glass.css');
+for (const icon of ['dock-light.png', 'dock-dark.png']) cpSync(`media/${icon}`, `dist/runtime/${icon}`);

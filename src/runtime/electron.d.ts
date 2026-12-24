@@ -16,7 +16,15 @@ declare module 'electron' {
     setVibrancy(material: string | null): void;
     setBackgroundColor(color: string): void;
   }
-  export const app: { on(event: 'browser-window-created', listener: (event: unknown, window: BrowserWindow) => void): void };
+  interface NativeImage {
+    isEmpty(): boolean;
+  }
+  export const nativeImage: { createEmpty(): NativeImage; createFromPath(path: string): NativeImage };
+  export const app: {
+    on(event: 'browser-window-created', listener: (event: unknown, window: BrowserWindow) => void): void;
+    whenReady(): Promise<void>;
+    dock?: { setIcon(image: NativeImage): void };
+  };
   export const nativeTheme: {
     readonly shouldUseDarkColors: boolean;
     on(event: 'updated', listener: () => void): void;

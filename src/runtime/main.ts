@@ -1,10 +1,10 @@
-import { app, BrowserWindow, nativeTheme } from 'electron';
+import { app, BrowserWindow, nativeImage, nativeTheme } from 'electron';
 import { readFileSync, watch } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { StartGuard } from './guard';
-import { glassOpenHandler, materialFor } from './options';
+import { dockIconFor, glassOpenHandler, materialFor } from './options';
 import { parseConfig, tintCss } from './tint';
 
 /**
@@ -84,8 +84,28 @@ function follow(window: BrowserWindow): void {
   webContents.on('did-finish-load', () => guard.succeed());
 }
 
+/**
+ * Matches the Dock icon to the appearance. macOS only keeps it while VS Code runs, so the application's own
+ * icon is never modified. An empty image gives that icon back.
+ */
+function followDockIcon(): () => void {
+  let shown: string | undefined;
+  const update = (): void => {
+    const wanted = parseConfig(read('config.json')).dockIcon ? dockIconFor(nativeTheme.shouldUseDarkColors) : undefined;
+    if (wanted === shown) return;
+    const image = wanted ? nativeImage.createFromPath(join(here, wanted)) : nativeImage.createEmpty();
+    if (wanted && image.isEmpty()) return;
+    app.dock?.setIcon(image);
+    shown = wanted;
+  };
+  nativeTheme.on('updated', update);
+  void app.whenReady().then(update).catch(() => {});
+  return update;
+}
+
 if (process.platform === 'darwin' && !guard.tripped) {
   interceptWindowCreation();
+  const updateDockIcon = followDockIcon();
 
   let counted = false;
   app.on('browser-window-created', (_event, window) => {
@@ -98,6 +118,9 @@ if (process.platform === 'darwin' && !guard.tripped) {
   watch(here, (_event, file) => {
     if (file !== 'config.json' && file !== 'glass.css') return;
     clearTimeout(pending);
-    pending = setTimeout(() => BrowserWindow.getAllWindows().forEach(styleSafely), 80);
+    pending = setTimeout(() => {
+      BrowserWindow.getAllWindows().forEach(styleSafely);
+      updateDockIcon();
+    }, 80);
   });
 }

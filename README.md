@@ -49,6 +49,7 @@ To follow the system appearance, add this to your settings:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `liquidCode.clarity` | `50` | How much shows through, from `0` (nearly solid) to `100` (clearest). Applies immediately. |
+| `liquidCode.dockIcon` | `true` | Shows the Liquid Code icon in the Dock while VS Code runs, in a light or dark version. Turn it off to keep the VS Code icon. Applies immediately. |
 | `liquidCode.reapplyAfterUpdate` | `true` | Puts the glass back after a VS Code update. |
 
 The extension also turns on VS Code's smooth scrolling and smooth caret by default. Your own settings take precedence.

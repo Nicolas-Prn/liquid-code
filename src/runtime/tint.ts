@@ -1,8 +1,9 @@
 export interface GlassConfig {
   clarity: number;
+  dockIcon: boolean;
 }
 
-export const DEFAULT_CONFIG: GlassConfig = { clarity: 50 };
+export const DEFAULT_CONFIG: GlassConfig = { clarity: 50, dockIcon: true };
 
 /**
  * Opacity of each surface at clarity 0, 50 and 100. The editor always keeps the strongest tint so
@@ -15,8 +16,11 @@ const RANGES = {
 
 export function parseConfig(text: string): GlassConfig {
   try {
-    const { clarity } = JSON.parse(text) as Partial<GlassConfig>;
-    if (typeof clarity === 'number' && Number.isFinite(clarity)) return { clarity: Math.min(100, Math.max(0, clarity)) };
+    const { clarity, dockIcon } = JSON.parse(text) as Partial<GlassConfig>;
+    return {
+      clarity: typeof clarity === 'number' && Number.isFinite(clarity) ? Math.min(100, Math.max(0, clarity)) : DEFAULT_CONFIG.clarity,
+      dockIcon: typeof dockIcon === 'boolean' ? dockIcon : DEFAULT_CONFIG.dockIcon,
+    };
   } catch {}
   return DEFAULT_CONFIG;
 }
@@ -26,7 +30,7 @@ function alphaAt([solid, balanced, clear]: readonly [number, number, number], cl
 }
 
 /** Turns the clarity setting into the custom properties read by glass.css. */
-export function tintCss({ clarity }: GlassConfig): string {
+export function tintCss({ clarity }: Pick<GlassConfig, 'clarity'>): string {
   return Object.entries(RANGES)
     .map(([mode, surfaces]) => {
       const properties = Object.entries(surfaces)

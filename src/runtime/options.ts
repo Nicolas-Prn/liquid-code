@@ -4,6 +4,9 @@
  */
 export const materialFor = (dark: boolean): 'hud' | 'menu' => (dark ? 'menu' : 'hud');
 
+/** Dock icon that goes with each appearance. */
+export const dockIconFor = (dark: boolean): string => `dock-${dark ? 'dark' : 'light'}.png`;
+
 export type WindowOptions = Record<string, unknown>;
 
 /**

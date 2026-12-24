@@ -29,3 +29,10 @@ test('invalid settings fall back to safe values', () => {
   assert.equal(parseConfig('{"clarity":900}').clarity, 100);
   assert.equal(parseConfig('{"clarity":-4}').clarity, 0);
 });
+
+test('the dock icon follows its setting and is on by default', () => {
+  assert.equal(parseConfig('').dockIcon, true);
+  assert.equal(parseConfig('{"clarity":50}').dockIcon, true);
+  assert.equal(parseConfig('{"dockIcon":"no"}').dockIcon, true);
+  assert.deepEqual(parseConfig('{"dockIcon":false}'), { clarity: 50, dockIcon: false });
+});
