@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { loadTheme } from '../scripts/build-themes.mjs';
 
-const theme = name => JSON.parse(readFileSync(`themes/liquid-glass-${name}.json`, 'utf8'));
+const theme = name => JSON.parse(readFileSync(`themes/liquid-code-${name}.json`, 'utf8'));
 
 for (const [name, source] of [['light', 'ayu-light.json'], ['dark', '2026-dark.json']]) {
   test(`${name} keeps the upstream syntax colours untouched`, () => {

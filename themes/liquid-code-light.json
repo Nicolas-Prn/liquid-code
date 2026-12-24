@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Liquid Glass Light",
+  "name": "Liquid Code Light",
   "type": "light",
   "semanticHighlighting": true,
   "colors": {

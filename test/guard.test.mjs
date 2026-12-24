@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { StartGuard } from '../dist/guard.mjs';
 
-const guard = () => new StartGuard(join(mkdtempSync(join(tmpdir(), 'liquid-glass-')), 'starting'));
+const guard = () => new StartGuard(join(mkdtempSync(join(tmpdir(), 'liquid-code-')), 'starting'));
 
 test('two failed starts in a row switch the glass off', () => {
   const g = guard();

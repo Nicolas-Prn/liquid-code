@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { parseConfig, tintCss } from '../dist/tint.mjs';
 
 const alpha = (css, mode, surface) =>
-  Number(css.match(new RegExp(`glass-${mode}"\\]\\{[^}]*--lg-${surface}-alpha:([\\d.]+)`))[1]);
+  Number(css.match(new RegExp(`code-${mode}"\\]\\{[^}]*--lg-${surface}-alpha:([\\d.]+)`))[1]);
 
 test('more clarity never makes a surface more solid', () => {
   for (const mode of ['light', 'dark']) {

@@ -7,7 +7,7 @@ import { disableGlass, enableGlass, glassState, isDisabled, isPaused, refreshRun
 const ENABLED_BEFORE = 'enabledBefore';
 const APP_MANAGEMENT = 'x-apple.systempreferences:com.apple.preference.security?Privacy_AppBundles';
 
-const settings = () => vscode.workspace.getConfiguration('liquidGlass');
+const settings = () => vscode.workspace.getConfiguration('liquidCode');
 
 /** Quits VS Code normally, so unsaved work is still protected, and reopens it once it has exited. */
 async function restart(): Promise<void> {
@@ -25,7 +25,7 @@ async function offerRestart(message: string): Promise<void> {
 async function reportFailure(error: unknown): Promise<void> {
   const detail = error instanceof Error ? error.message : String(error);
   const choice = await vscode.window.showWarningMessage(
-    `Liquid Glass could not modify VS Code, which keeps working normally. ${detail}`, 'Open App Management');
+    `Liquid Code could not modify VS Code, which keeps working normally. ${detail}`, 'Open App Management');
   if (choice) await vscode.env.openExternal(vscode.Uri.parse(APP_MANAGEMENT));
 }
 
@@ -36,25 +36,25 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const command = (id: string, run: () => Promise<void>) =>
     context.subscriptions.push(vscode.commands.registerCommand(id, () => run().catch(reportFailure)));
 
-  command('liquidGlass.enable', async () => {
+  command('liquidCode.enable', async () => {
     const needsRestart = enableGlass(appRoot, runtimeSource);
     writeConfig(settings().get('clarity', 50));
     await context.globalState.update(ENABLED_BEFORE, true);
     if (needsRestart) await offerRestart('Glass is ready. Restart VS Code to see it.');
     else void vscode.window.showInformationMessage('Glass is already enabled.');
   });
-  command('liquidGlass.disable', async () => {
+  command('liquidCode.disable', async () => {
     if (disableGlass(appRoot)) await offerRestart('VS Code is back to its original files. Restart to finish.');
     else void vscode.window.showInformationMessage('VS Code is already unmodified.');
   });
-  command('liquidGlass.status', async () => {
-    void vscode.window.showInformationMessage(`Liquid Glass patch: ${glassState(appRoot)}. VS Code ${vscode.version}.`);
+  command('liquidCode.status', async () => {
+    void vscode.window.showInformationMessage(`Liquid Code patch: ${glassState(appRoot)}. VS Code ${vscode.version}.`);
   });
 
   if (process.platform !== 'darwin') return;
 
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
-    if (event.affectsConfiguration('liquidGlass.clarity') && glassState(appRoot) !== 'absent') {
+    if (event.affectsConfiguration('liquidCode.clarity') && glassState(appRoot) !== 'absent') {
       writeConfig(settings().get('clarity', 50));
     }
   }));
@@ -64,8 +64,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     if (isDisabled()) return;
     if (state === 'current' && isPaused()) {
       const choice = await vscode.window.showWarningMessage(
-        'Liquid Glass is paused because VS Code did not finish starting twice in a row.', 'Try Again');
-      if (choice) await vscode.commands.executeCommand('liquidGlass.enable');
+        'Liquid Code is paused because VS Code did not finish starting twice in a row.', 'Try Again');
+      if (choice) await vscode.commands.executeCommand('liquidCode.enable');
     } else if (state === 'current') {
       refreshRuntime(runtimeSource);
       writeConfig(settings().get('clarity', 50));
@@ -78,8 +78,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     } else if (!context.globalState.get('welcomed')) {
       await context.globalState.update('welcomed', true);
       const choice = await vscode.window.showInformationMessage(
-        'Liquid Glass can make the window translucent by adding one line to VS Code. It is reversible at any time.', 'Enable Glass', 'Colours Only');
-      if (choice === 'Enable Glass') await vscode.commands.executeCommand('liquidGlass.enable');
+        'Liquid Code can make the window translucent by adding one line to VS Code. It is reversible at any time.', 'Enable Glass', 'Colours Only');
+      if (choice === 'Enable Glass') await vscode.commands.executeCommand('liquidCode.enable');
     }
   } catch (error) {
     await reportFailure(error);

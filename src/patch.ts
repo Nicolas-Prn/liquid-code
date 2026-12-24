@@ -10,9 +10,9 @@ import { pathToFileURL } from 'node:url';
  * swallowed, so a missing, broken or incompatible runtime leaves VS Code exactly as Microsoft ships it. No file covered by VS Code's own
  * integrity checksums is touched.
  */
-const START = '/* liquid-glass:start */';
-const END = '/* liquid-glass:end */';
-const BLOCK = /\/\* liquid-glass:start \*\/[\s\S]*?\/\* liquid-glass:end \*\/\n/g;
+const START = '/* liquid-code:start */';
+const END = '/* liquid-code:end */';
+const BLOCK = /\/\* liquid-code:start \*\/[\s\S]*?\/\* liquid-code:end \*\/\n/g;
 
 export type PatchState = 'absent' | 'current' | 'outdated';
 
@@ -36,7 +36,7 @@ export const readState = (appRoot: string, runtimeEntry: string): PatchState =>
 
 /** Replaces the file in one step, so an interruption can never leave VS Code with half a file. */
 function replaceFile(path: string, content: string): void {
-  const temporary = `${path}.liquid-glass-tmp`;
+  const temporary = `${path}.liquid-code-tmp`;
   try {
     writeFileSync(temporary, content, { mode: statSync(path).mode });
     renameSync(temporary, path);

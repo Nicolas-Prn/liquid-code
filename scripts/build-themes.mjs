@@ -20,8 +20,8 @@ export function loadTheme(path) {
 }
 
 const variants = [
-  { name: 'Liquid Glass Light', type: 'light', source: 'ayu-light.json', output: 'liquid-glass-light.json' },
-  { name: 'Liquid Glass Dark', type: 'dark', source: '2026-dark.json', output: 'liquid-glass-dark.json' },
+  { name: 'Liquid Code Light', type: 'light', source: 'ayu-light.json', output: 'liquid-code-light.json' },
+  { name: 'Liquid Code Dark', type: 'dark', source: '2026-dark.json', output: 'liquid-code-dark.json' },
 ];
 
 for (const { name, type, source, output } of variants) {

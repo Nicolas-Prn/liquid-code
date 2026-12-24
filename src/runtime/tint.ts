@@ -9,7 +9,7 @@ export const DEFAULT_CONFIG: GlassConfig = { clarity: 50 };
  * that code stays legible; the shell is almost bare so that light and colour come through.
  */
 const RANGES = {
-  light: { shell: [0.85, 0.05, 0], panel: [0.9, 0.2, 0.04], editor: [0.96, 0.5, 0.25], overlay: [0.95, 0.6, 0.42] },
+  light: { shell: [0.85, 0.05, 0], panel: [0.9, 0.2, 0.04], editor: [0.96, 0.62, 0.25], overlay: [0.95, 0.6, 0.42] },
   dark: { shell: [0.85, 0.26, 0], panel: [0.9, 0.2, 0.04], editor: [0.95, 0.62, 0.4], overlay: [0.95, 0.56, 0.38] },
 } as const;
 
@@ -32,7 +32,7 @@ export function tintCss({ clarity }: GlassConfig): string {
       const properties = Object.entries(surfaces)
         .map(([name, stops]) => `--lg-${name}-alpha:${alphaAt(stops, clarity).toFixed(3)}`)
         .join(';');
-      return `.monaco-workbench[class*="themes-liquid-glass-${mode}"]{${properties}}`;
+      return `.monaco-workbench[class*="themes-liquid-code-${mode}"]{${properties}}`;
     })
     .join('\n');
 }

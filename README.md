@@ -1,19 +1,19 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Liquid Glass: VS Code over a colourful desktop, half in light mode and half in dark mode" width="100%">
+  <img src="docs/images/banner.png" alt="Liquid Code: VS Code over a colourful desktop, half in light mode and half in dark mode" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nicolas-Prn/liquid-glass-vscode/releases/latest"><b>Download</b></a>
+  <a href="https://github.com/Nicolas-Prn/liquid-code/releases/latest"><b>Download</b></a>
   &nbsp;·&nbsp; <a href="#install">Install</a>
   &nbsp;·&nbsp; <a href="#when-vs-code-updates">Updates</a>
   &nbsp;·&nbsp; <a href="#how-it-works">How it works</a>
   &nbsp;·&nbsp; <a href="#go-back-to-stock-vs-code">Go back</a>
 </p>
 
-Liquid Glass gives VS Code on macOS a real translucent window. The sidebar, the editor and the terminal take on the colours of your wallpaper and of the windows behind them, and follow light and dark mode. Your fonts stay as they are.
+Liquid Code gives VS Code on macOS a real translucent window, inspired by Liquid Glass. The sidebar, the editor, notebooks and the terminal take on the colours of your wallpaper and of the windows behind them, and follow light and dark mode. Your fonts stay as they are.
 
 > [!IMPORTANT]
-> This is an unofficial mod. A theme cannot make a VS Code window translucent, so Liquid Glass adds one line to a file inside the app. Microsoft does not support that, and it breaks the app's signature seal until you remove it. [Going back](#go-back-to-stock-vs-code) restores the original file, byte for byte.
+> This is an unofficial mod. A theme cannot make a VS Code window translucent, so Liquid Code adds one line to a file inside the app. Microsoft does not support that, and it breaks the app's signature seal until you remove it. [Going back](#go-back-to-stock-vs-code) restores the original file, byte for byte.
 
 ## Light and dark
 
@@ -24,15 +24,15 @@ Liquid Glass gives VS Code on macOS a real translucent window. The sidebar, the 
 
 The command palette, search box, menus and settings float above the code as thicker panes of glass.
 
-<p align="center"><img src="docs/images/palette-dark.png" alt="Command palette floating over a notebook" width="80%"></p>
+<p align="center"><img src="docs/images/palette-light.png" alt="Command palette floating over a notebook" width="80%"></p>
 
 ## Install
 
-You need macOS and VS Code 1.120 or later. Liquid Glass is tested on VS Code 1.151 with macOS 27 on Apple silicon.
+You need macOS and VS Code 1.120 or later. Liquid Code is tested on VS Code 1.151 with macOS 27 on Apple silicon.
 
-1. Download `liquid-glass-1.0.0.vsix` from the [latest release](https://github.com/Nicolas-Prn/liquid-glass-vscode/releases/latest).
+1. Download `liquid-code-1.1.0.vsix` from the [latest release](https://github.com/Nicolas-Prn/liquid-code/releases/latest).
 2. In VS Code, run **Extensions: Install from VSIX…** from the command palette and pick the file.
-3. Accept the offer to enable the glass, or run **Liquid Glass: Enable Glass**, then restart VS Code.
+3. Accept the offer to enable the glass, or run **Liquid Code: Enable Glass**, then restart VS Code.
 
 If macOS blocks the change, allow VS Code in **System Settings › Privacy & Security › App Management** and run the command again.
 
@@ -40,16 +40,16 @@ To follow the system appearance, add this to your settings:
 
 ```json
 "window.autoDetectColorScheme": true,
-"workbench.preferredLightColorTheme": "Liquid Glass Light",
-"workbench.preferredDarkColorTheme": "Liquid Glass Dark"
+"workbench.preferredLightColorTheme": "Liquid Code Light",
+"workbench.preferredDarkColorTheme": "Liquid Code Dark"
 ```
 
 ## Settings
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `liquidGlass.clarity` | `50` | How much shows through, from `0` (nearly solid) to `100` (clearest). Applies immediately. |
-| `liquidGlass.reapplyAfterUpdate` | `true` | Puts the glass back after a VS Code update. |
+| `liquidCode.clarity` | `50` | How much shows through, from `0` (nearly solid) to `100` (clearest). Applies immediately. |
+| `liquidCode.reapplyAfterUpdate` | `true` | Puts the glass back after a VS Code update. |
 
 The extension also turns on VS Code's smooth scrolling and smooth caret by default. Your own settings take precedence.
 
@@ -65,7 +65,7 @@ You can update VS Code as usual.
 
 ## Go back to stock VS Code
 
-Run **Liquid Glass: Disable Glass and Restore VS Code**, then restart. Do this before you uninstall the extension.
+Run **Liquid Code: Disable Glass and Restore VS Code**, then restart. Do this before you uninstall the extension.
 
 You can also reinstall VS Code over itself. Your settings and extensions are kept.
 
@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 - **The window** uses a macOS vibrancy material, which blurs what is behind it. It has to be requested when the window is created, so the runtime supplies the options at that moment, in memory. `out/main.js` is the only file changed on disk.
-- **The surfaces** are tinted by one stylesheet, [`styles/glass.css`](styles/glass.css). It only applies while a Liquid Glass theme is active.
+- **The surfaces** are tinted by one stylesheet, [`styles/glass.css`](styles/glass.css). It only applies while a Liquid Code theme is active.
 - **The colours** are generated from the upstream themes by [`scripts/build-themes.mjs`](scripts/build-themes.mjs). Syntax colours are left untouched.
 
 ### Limits
@@ -110,4 +110,4 @@ Issues and pull requests are welcome. If the glass stops working after an update
 
 Syntax colours come from [Ayu](https://github.com/ayu-theme/vscode-ayu) and [VS Code](https://github.com/microsoft/vscode), both under the MIT licence. See [NOTICE.md](NOTICE.md).
 
-Liquid Glass is source-available under the [MIT + No Claude licence](LICENSE) (MITNC-1.0): MIT terms for everyone except Anthropic, which gets no rights. It is not affiliated with Microsoft or Apple. Visual Studio Code is a trademark of Microsoft.
+Liquid Code is source-available under the [MIT + No Claude licence](LICENSE) (MITNC-1.0): MIT terms for everyone except Anthropic, which gets no rights. It is not affiliated with Microsoft or Apple. Visual Studio Code is a trademark of Microsoft.

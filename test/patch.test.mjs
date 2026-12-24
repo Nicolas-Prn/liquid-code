@@ -5,11 +5,11 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { addPatch, applyPatch, patchState, readState, removePatch, stripPatch } from '../dist/patch.mjs';
 
-const ENTRY = '/Users/someone/Library/Application Support/Liquid Glass/runtime/main.mjs';
+const ENTRY = '/Users/someone/Library/Application Support/Liquid Code/runtime/main.mjs';
 const ORIGINAL = 'const vscode = 1;\n//# sourceMappingURL=main.js.map\n';
 
 function fakeApp(source = ORIGINAL) {
-  const root = mkdtempSync(join(tmpdir(), 'liquid-glass-'));
+  const root = mkdtempSync(join(tmpdir(), 'liquid-code-'));
   mkdirSync(join(root, 'out'));
   writeFileSync(join(root, 'out', 'main.js'), source);
   return { root, main: join(root, 'out', 'main.js'), backup: join(root, 'backup') };

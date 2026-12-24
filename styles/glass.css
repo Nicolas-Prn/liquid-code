@@ -12,7 +12,7 @@
     background: transparent !important;
   }
 
-  .monaco-workbench[class*="themes-liquid-glass-light"] {
+  .monaco-workbench[class*="themes-liquid-code-light"] {
     --lg-shell: 242 244 246;
     --lg-panel: 250 251 252;
     --lg-editor: 252 252 252;
@@ -28,7 +28,7 @@
     --lg-shadow: 0 18px 50px rgb(20 40 70 / .20), 0 3px 10px rgb(20 40 70 / .08);
   }
 
-  .monaco-workbench[class*="themes-liquid-glass-dark"] {
+  .monaco-workbench[class*="themes-liquid-code-dark"] {
     --lg-shell: 25 26 27;
     --lg-panel: 25 26 27;
     --lg-editor: 18 19 20;
@@ -45,7 +45,7 @@
   }
 
   /* :not(#lg) only raises specificity, above the !important backgrounds of VS Code's own modern UI. */
-  .monaco-workbench[class*="themes-liquid-glass"]:not(.monaco-reduce-transparency):not(#lg) {
+  .monaco-workbench[class*="themes-liquid-code"]:not(.monaco-reduce-transparency):not(#lg) {
     --lg-card-radius: 14px;
     --lg-overlay-radius: 20px;
     --lg-lens: blur(14px) saturate(1.8) brightness(var(--lg-lift));
@@ -179,7 +179,7 @@
 
 /* Motion, short and without overshoot, only when macOS and VS Code allow it */
 @media (prefers-reduced-motion: no-preference) {
-  .monaco-workbench.monaco-enable-motion[class*="themes-liquid-glass"] {
+  .monaco-workbench.monaco-enable-motion[class*="themes-liquid-code"] {
     .quick-input-widget { animation: lg-drop .22s cubic-bezier(.2, .9, .25, 1); }
     .editor-widget.find-widget.visible { animation: lg-fade .16s ease-out; }
     .monaco-hover:not(.hidden), .suggest-widget.visible, .parameter-hints-widget.visible { animation: lg-fade .12s ease-out; }

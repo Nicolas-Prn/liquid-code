@@ -1,13 +1,13 @@
 {
-  "name": "liquid-glass",
-  "displayName": "Liquid Glass",
+  "name": "liquid-code",
+  "displayName": "Liquid Code",
   "description": "A native-feeling macOS glass theme for VS Code that follows light and dark mode, your wallpaper and whatever is behind the window.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "nicolas-prn",
   "license": "SEE LICENSE IN LICENSE",
-  "repository": { "type": "git", "url": "https://github.com/Nicolas-Prn/liquid-glass-vscode.git" },
-  "bugs": { "url": "https://github.com/Nicolas-Prn/liquid-glass-vscode/issues" },
-  "homepage": "https://github.com/Nicolas-Prn/liquid-glass-vscode#readme",
+  "repository": { "type": "git", "url": "https://github.com/Nicolas-Prn/liquid-code.git" },
+  "bugs": { "url": "https://github.com/Nicolas-Prn/liquid-code/issues" },
+  "homepage": "https://github.com/Nicolas-Prn/liquid-code#readme",
   "icon": "media/icon.png",
   "categories": ["Themes"],
   "keywords": ["theme", "macos", "liquid glass", "vibrancy", "translucent"],
@@ -18,22 +18,22 @@
   "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
   "contributes": {
     "themes": [
-      { "id": "Liquid Glass Light", "label": "Liquid Glass Light", "uiTheme": "vs", "path": "./themes/liquid-glass-light.json" },
-      { "id": "Liquid Glass Dark", "label": "Liquid Glass Dark", "uiTheme": "vs-dark", "path": "./themes/liquid-glass-dark.json" }
+      { "id": "Liquid Code Light", "label": "Liquid Code Light", "uiTheme": "vs", "path": "./themes/liquid-code-light.json" },
+      { "id": "Liquid Code Dark", "label": "Liquid Code Dark", "uiTheme": "vs-dark", "path": "./themes/liquid-code-dark.json" }
     ],
     "commands": [
-      { "category": "Liquid Glass", "command": "liquidGlass.enable", "title": "Enable Glass" },
-      { "category": "Liquid Glass", "command": "liquidGlass.disable", "title": "Disable Glass and Restore VS Code" },
-      { "category": "Liquid Glass", "command": "liquidGlass.status", "title": "Show Status" }
+      { "category": "Liquid Code", "command": "liquidCode.enable", "title": "Enable Glass" },
+      { "category": "Liquid Code", "command": "liquidCode.disable", "title": "Disable Glass and Restore VS Code" },
+      { "category": "Liquid Code", "command": "liquidCode.status", "title": "Show Status" }
     ],
     "configuration": {
-      "title": "Liquid Glass",
+      "title": "Liquid Code",
       "properties": {
-        "liquidGlass.clarity": {
+        "liquidCode.clarity": {
           "type": "number", "default": 50, "minimum": 0, "maximum": 100, "scope": "application",
           "markdownDescription": "How much of what is behind the window shows through, from `0` (nearly solid) to `100` (clearest). Applies immediately."
         },
-        "liquidGlass.reapplyAfterUpdate": {
+        "liquidCode.reapplyAfterUpdate": {
           "type": "boolean", "default": true, "scope": "application",
           "markdownDescription": "Put the glass back automatically when a VS Code update removes it. One restart is needed for it to show."
         }
