@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Liquid Code is now under the MIT + No Claude licence (MITNC-1.0), across its whole history. The syntax themes from Ayu and VS Code stay under the MIT licence.
+
 ## 1.3.0
 
 - New logo and Dock icons: a folded ribbon of glass, on a light or dark tile.
