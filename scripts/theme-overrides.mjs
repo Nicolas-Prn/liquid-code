@@ -18,6 +18,8 @@ export const overrides = {
     'activityBarBadge.foreground': '#3d2300',
     'profileBadge.foreground': '#3d2300',
     'dropdown.foreground': '#021a3cb0',
+    'checkbox.border': '#021a3c8c',
+    'settings.checkboxBorder': '#021a3c8c',
     'input.placeholderForeground': '#021a3c8c',
     'descriptionForeground': '#021a3c96',
     'sideBar.foreground': '#021a3ce6',

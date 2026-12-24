@@ -367,6 +367,8 @@
     "symbolIcon.unitForeground": "#a37acc",
     "symbolIcon.variableForeground": "#020a12a3",
     "editorOverviewRuler.background": "#00000000",
+    "checkbox.border": "#021a3c8c",
+    "settings.checkboxBorder": "#021a3c8c",
     "sideBar.foreground": "#021a3ce6",
     "quickInput.background": "#fafafa",
     "quickInputList.focusBackground": "#f297182e",

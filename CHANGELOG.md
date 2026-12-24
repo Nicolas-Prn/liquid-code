@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Empty checkboxes are visible in light mode.
+- Settings and other floating windows are fully solid, with no trace of the text behind them.
+
 ## 1.2.1
 
 - Clean corners everywhere: no square shadow around the cards, no double outline in dark mode, no leftover from VS Code's own smaller corners.

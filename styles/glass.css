@@ -198,13 +198,13 @@
     .quick-input-list .monaco-list-row, .suggest-widget .monaco-list-row { border-radius: 8px; }
 
     /*
-     * Settings and other editors that open in a floating window over the workbench. Nearly solid: the page behind
+     * Settings and other editors that open in a floating window over the workbench. Solid: the page behind
      * is transparent, so a backdrop blur is painted over the sharp text instead of replacing it.
      */
     .monaco-modal-editor-block { background-color: rgb(0 0 0 / var(--lg-dim)) !important; }
     .part.editor.modal-editor-part {
       border-radius: var(--lg-overlay-radius) !important;
-      background-color: rgb(var(--lg-overlay) / .96) !important;
+      background-color: rgb(var(--lg-overlay)) !important;
       box-shadow: var(--lg-glow), var(--lg-shadow) !important;
     }
     .modal-editor-header, .part.editor.modal-editor-part .editor-group-container > .title { background: transparent !important; }
