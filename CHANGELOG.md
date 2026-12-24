@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- New logo and Dock icons: a folded ribbon of glass, on a light or dark tile.
+
 ## 1.2.2
 
 - Empty checkboxes are visible in light mode.

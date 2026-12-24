@@ -22,7 +22,7 @@ Liquid Code gives VS Code on macOS a real translucent window, inspired by Liquid
 | ![Editor in light mode](docs/images/editor-light.png) | ![Editor in dark mode](docs/images/editor-dark.png) |
 | ![Notebook in light mode](docs/images/notebook-light.png) | ![Notebook in dark mode](docs/images/notebook-dark.png) |
 
-The command palette, search box, menus and settings float above the code as thicker panes of glass.
+The command palette, search box and notifications float above the code as thicker panes of glass.
 
 <p align="center"><img src="docs/images/palette-light.png" alt="Command palette floating over a notebook" width="80%"></p>
 
@@ -30,7 +30,7 @@ The command palette, search box, menus and settings float above the code as thic
 
 You need macOS and VS Code 1.120 or later. Liquid Code is tested on VS Code 1.151 with macOS 27 on Apple silicon.
 
-1. Download `liquid-code-1.2.2.vsix` from the [latest release](https://github.com/Nicolas-Prn/liquid-code/releases/latest).
+1. Download `liquid-code-1.3.0.vsix` from the [latest release](https://github.com/Nicolas-Prn/liquid-code/releases/latest).
 2. In VS Code, run **Extensions: Install from VSIX…** from the command palette and pick the file.
 3. Accept the offer to enable the glass, or run **Liquid Code: Enable Glass**, then restart VS Code.
 
