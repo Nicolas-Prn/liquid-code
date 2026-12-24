@@ -30,6 +30,6 @@ SOFTWARE.
 
 Copyright (c) Microsoft Corporation. Licensed under the MIT License, whose terms are identical to those above.
 
-## Banner photo
+## Photo in the README
 
-The README banner uses [Big Sur, CA -3](https://commons.wikimedia.org/wiki/File:Big_Sur,_CA_-3_(9741409523).jpg) by Henrique Pinto, released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). It was cropped, and the night version was made from it. The photo is not part of the extension.
+The README banner and screenshots use [Big Sur, CA -3](https://commons.wikimedia.org/wiki/File:Big_Sur,_CA_-3_(9741409523).jpg) by Henrique Pinto, released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). It was cropped, and the night version was made from it. The photo is not part of the extension.
