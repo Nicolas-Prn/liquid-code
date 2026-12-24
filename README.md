@@ -22,6 +22,8 @@ Liquid Code gives VS Code on macOS a real translucent window, inspired by Liquid
 | ![Editor in light mode](docs/images/editor-light.png) | ![Editor in dark mode](docs/images/editor-dark.png) |
 | ![Notebook in light mode](docs/images/notebook-light.png) | ![Notebook in dark mode](docs/images/notebook-dark.png) |
 
+Matplotlib draws its plots on an opaque background. The notebooks above use the optional setting from [Transparent plots](#transparent-plots).
+
 The command palette, search box and notifications float above the code as thicker panes of glass.
 
 <p align="center"><img src="docs/images/palette-light.png" alt="Command palette floating over a notebook" width="80%"></p>
@@ -94,6 +96,27 @@ Restore VS Code" from the command palette, before uninstalling the extension.
 The extension also turns on VS Code's smooth scrolling and smooth caret by default. Your own settings take precedence.
 
 If you turn on **Reduce transparency** in VS Code or macOS, the window becomes solid.
+
+### Transparent plots
+
+A Matplotlib plot is an image with its own background, so the glass cannot show through it. To make that background transparent in notebooks, add this to your settings, restart the kernel and run the cells again:
+
+```json
+"jupyter.themeMatplotlibPlots": true,
+"jupyter.runStartupCommands": [
+  "try:",
+  "    import matplotlib as _mpl",
+  "    from matplotlib_inline.config import InlineBackend as _ib",
+  "    _mpl.rcParams['axes.facecolor'] = 'none'",
+  "    _ib.instance().print_figure_kwargs = {'bbox_inches': 'tight', 'facecolor': 'none'}",
+  "    del _mpl, _ib",
+  "except Exception:",
+  "    pass"
+]
+```
+
+- Pictures shown with `imshow` stay opaque, and files written with `savefig` keep their background.
+- The notebook stores the transparent plot. Its text is black if the kernel started in light mode and white if it started in dark mode, so run the notebook in light mode before you export it or share it on a white page.
 
 ## When VS Code updates
 
