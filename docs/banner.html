@@ -4,22 +4,27 @@
 <style>
   * { box-sizing: border-box; margin: 0 }
   body { width: 1600px; height: 720px; background: transparent; font-family: -apple-system, "SF Pro Display", sans-serif }
-  .banner { position: relative; width: 1600px; height: 720px; overflow: hidden; border-radius: 40px; color: #fff;
-    background: radial-gradient(700px 520px at 96% 0, #ffb46b, #ff6fa888 50%, transparent 75%), radial-gradient(620px 520px at 12% 112%, #5ff0d0aa, transparent 70%), linear-gradient(135deg, #58c4ff, #2f7df0 42%, #3a35c9) }
-  .copy { position: absolute; left: 84px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center }
-  .copy img { width: 124px; margin: 0 0 30px -8px; filter: drop-shadow(0 14px 26px #14145a55) }
+  .banner { position: relative; width: 1600px; height: 720px; overflow: hidden; border-radius: 40px; color: #10244a }
+  /* Two complete scenes, day and night, cut along one line. The window sits exactly where it was captured over the photo. */
+  .scene { position: absolute; inset: 0 }
+  .night { clip-path: polygon(1321px 0, 100% 0, 100% 100%, 1125px 100%) }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100% }
+  .copy { position: absolute; left: 84px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px }
+  .copy img { width: 124px; margin: 0 0 28px -8px; filter: drop-shadow(0 14px 26px #14145a44) }
   h1 { font-size: 82px; line-height: 1; letter-spacing: -.035em; font-weight: 700 }
-  p { margin-top: 24px; font-size: 29px; line-height: 1.36; font-weight: 500; letter-spacing: -.01em; color: #ffffffeb }
+  p { margin-top: 22px; font-size: 29px; line-height: 1.36; font-weight: 500; letter-spacing: -.01em; color: #1c3158 }
   /* The captures are 1470 x 915 points and show the window at 15,0 with a size of 1440 x 845. Only the window is kept. */
-  .shot { --scale: .78; position: absolute; left: 668px; top: 92px; width: calc(1438px * var(--scale)); height: calc(843px * var(--scale)); border-radius: calc(17px * var(--scale)); overflow: hidden; box-shadow: 0 40px 90px #0c0c4a88, 0 0 0 1px #ffffff59 }
+  .shot { --scale: .78; position: absolute; left: 668px; top: 92px; width: calc(1438px * var(--scale)); height: calc(843px * var(--scale)); border-radius: calc(17px * var(--scale)); overflow: hidden }
+  .day .shot { box-shadow: 0 30px 70px #0c1c4a66, 0 0 0 1px #ffffff80 }
+  .night .shot { box-shadow: 0 30px 70px #000000a0, 0 0 0 1px #ffffff2e }
   .shot img { position: absolute; left: calc(-16px * var(--scale)); top: calc(-1px * var(--scale)); width: calc(1470px * var(--scale)); height: calc(915px * var(--scale)) }
-  .shot .dark { clip-path: polygon(56% 0, 100% 0, 100% 100%, 40% 100%) }
 </style>
 <div class="banner">
+  <div class="scene day"><img class="photo" src="banner/photo-day.jpg" alt=""><div class="shot"><img src="banner/window-light.jpg" alt=""></div></div>
+  <div class="scene night"><img class="photo" src="banner/photo-night.jpg" alt=""><div class="shot"><img src="banner/window-dark.jpg" alt=""></div></div>
   <div class="copy">
-    <img src="../media/logo.svg" alt="">
+    <img src="banner/logo.svg" alt="">
     <h1>Liquid Code</h1>
     <p>VS Code that lets your Mac shine through, in light and in dark.</p>
   </div>
-  <div class="shot"><img src="images/editor-light.png" alt=""><img class="dark" src="images/editor-dark.png" alt=""></div>
 </div>
