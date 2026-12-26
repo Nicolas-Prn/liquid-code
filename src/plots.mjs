@@ -1,4 +1,4 @@
-// Display-only adaptation of transparent Matplotlib inline PNGs. The built-in
+// Display-only adaptation of transparent Matplotlib inline PNGs. The original
 // renderer owns the original image, its size, copy/save actions and disposal.
 export function isPlot(bytes) {
   if (bytes.length < 33 || bytes[25] !== 6) return false; // RGBA
@@ -53,7 +53,11 @@ export function recolor({ data, width, height }, dark) {
 }
 
 export async function activate(context) {
-  const renderer = await context.getRenderer('vscode.builtin-renderer');
+  return extend(context, 'vscode.builtin-renderer');
+}
+
+export async function extend(context, id) {
+  const renderer = await context.getRenderer(id);
   if (!renderer) return;
   const plots = new Map();
   function clear(plot) {
@@ -67,6 +71,7 @@ export async function activate(context) {
   function update(plot) {
     clear(plot);
     const { image, version } = plot;
+    if (!image) return;
     const theme = document.body.dataset.vscodeThemeId;
     if (theme !== 'Liquid Code Dark' && theme !== 'Liquid Code Light') return;
     if (!image.complete || !image.naturalWidth || image.naturalWidth * image.naturalHeight > 12_000_000) return;
@@ -88,7 +93,8 @@ export async function activate(context) {
   function forget(id) {
     const plot = plots.get(id);
     if (!plot) return;
-    plot.image.removeEventListener('load', plot.load);
+    plot.observer.disconnect();
+    plot.image?.removeEventListener('load', plot.load);
     clear(plot);
     plots.delete(id);
   }
@@ -101,12 +107,24 @@ export async function activate(context) {
     forget(item.id);
     await render(item, element, signal);
     if (signal?.aborted || item.mime !== 'image/png' || !isPlot(item.data())) return;
-    const image = element.querySelector('.display > img');
-    if (!image) return;
-    const plot = { image, version: 0, load: () => update(plot) };
+    // Jupyter mounts its React image after renderOutputItem returns, and can
+    // replace its blob URL on a subsequent render. Observe this output only.
+    const plot = { version: 0, load: () => update(plot) };
+    function attach() {
+      const image = element.querySelector('.display img');
+      if (plot.image === image && plot.src === image?.src) return;
+      plot.image?.removeEventListener('load', plot.load);
+      clear(plot);
+      plot.image = image;
+      plot.src = image?.src;
+      if (!image) return;
+      if (image.complete) update(plot);
+      else image.addEventListener('load', plot.load, { once: true });
+    }
+    plot.observer = new MutationObserver(attach);
+    plot.observer.observe(element, { childList: true, subtree: true, attributeFilter: ['src'] });
     plots.set(item.id, plot);
-    if (image.complete) update(plot);
-    else image.addEventListener('load', plot.load, { once: true });
+    attach();
   };
   renderer.disposeOutputItem = id => {
     if (id === undefined) Array.from(plots.keys()).forEach(forget);

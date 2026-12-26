@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.4
+
+- Adapt plots displayed by the Jupyter Notebook Renderer as well as the VS Code built-in renderer.
+
 ## 1.3.3
 
 - Transparent Matplotlib PNGs in notebooks adapt black and white labels and axes to Liquid Code Light and Dark without rerunning cells.

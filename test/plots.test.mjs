@@ -50,3 +50,50 @@ test('Monaco does not paint corner fillers beyond multiline selections by defaul
   const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
   assert.equal(manifest.contributes.configurationDefaults['editor.roundedSelection'], false);
 });
+
+test('both VS Code and Jupyter renderers have a Liquid Code hook', () => {
+  const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+  const hooks = manifest.contributes.notebookRenderer;
+  for (const id of ['vscode.builtin-renderer', 'jupyter-notebook-renderer']) {
+    const hook = hooks.find(h => h.entrypoint.extends === id);
+    assert.ok(hook, id);
+    assert.ok(readFileSync(hook.entrypoint.path, 'utf8').includes(id));
+  }
+});
+
+test('late Jupyter image mounts and replacements release their listeners', async t => {
+  const { extend } = await import('../src/plots.mjs');
+  const callbacks = [];
+  class Observer {
+    constructor(callback) { callbacks.push(callback); }
+    observe() {}
+    disconnect() { callbacks.pop(); }
+  }
+  t.after(() => { delete globalThis.MutationObserver; delete globalThis.document; });
+  globalThis.MutationObserver = Observer;
+  globalThis.document = { body: {} };
+  const renderer = { renderOutputItem() {} };
+  await extend({ getRenderer: () => renderer }, 'jupyter-notebook-renderer');
+  const png = Buffer.alloc(80);
+  png.writeUInt32BE(13, 8);
+  png.writeUInt32BE(64, 16);
+  png.writeUInt32BE(64, 20);
+  png[25] = 6;
+  png.writeUInt32BE(19, 33);
+  png.write('tEXtSoftware\0Matplotlib', 37);
+  let image;
+  const mounted = new Set();
+  const mount = src => ({
+    src, addEventListener() { mounted.add(src); }, removeEventListener() { mounted.delete(src); },
+  });
+  await renderer.renderOutputItem({ id: 'a', mime: 'image/png', data: () => png }, { querySelector: () => image });
+  image = mount('first');
+  callbacks[1]();
+  assert.deepEqual([...mounted], ['first']);
+  image = mount('second');
+  callbacks[1]();
+  assert.deepEqual([...mounted], ['second']);
+  renderer.disposeOutputItem('a');
+  assert.equal(mounted.size, 0);
+  assert.equal(callbacks.length, 1);
+});
