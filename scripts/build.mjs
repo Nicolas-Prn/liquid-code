@@ -18,3 +18,4 @@ await Promise.all([
 ]);
 cpSync('styles/glass.css', 'dist/runtime/glass.css');
 for (const icon of ['dock-light.png', 'dock-dark.png']) cpSync(`media/${icon}`, `dist/runtime/${icon}`);
+cpSync('src/plots.mjs', 'dist/plots.js');

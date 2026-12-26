@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.3
+
+- Transparent Matplotlib PNGs in notebooks adapt black and white labels and axes to Liquid Code Light and Dark without rerunning cells.
+- Multiline selections use square corners by default so the highlight stops at the selected text on glass.
+
 ## 1.3.2
 
 - Dialogs, menus, the settings window and search fields no longer show a second, tighter set of corners behind their own.

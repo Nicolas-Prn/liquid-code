@@ -32,7 +32,7 @@ The command palette, search box and notifications float above the code as thicke
 
 You need macOS and VS Code 1.120 or later. Liquid Code is tested on VS Code 1.151 with macOS 27 on Apple silicon.
 
-1. Download `liquid-code-1.3.2.vsix` from the [latest release](https://github.com/Nicolas-Prn/liquid-code/releases/latest).
+1. Download the `.vsix` file from the [latest release](https://github.com/Nicolas-Prn/liquid-code/releases/latest).
 2. In VS Code, run **Extensions: Install from VSIX…** from the command palette and pick the file.
 3. Accept the offer to enable the glass, or run **Liquid Code: Enable Glass**, then restart VS Code.
 
@@ -116,7 +116,12 @@ A Matplotlib plot is an image with its own background, so the glass cannot show 
 ```
 
 - Pictures shown with `imshow` stay opaque, and files written with `savefig` keep their background.
-- The notebook stores the transparent plot. Its text is black if the kernel started in light mode and white if it started in dark mode, so run the notebook in light mode before you export it or share it on a white page.
+- Liquid Code Light and Dark adapt thin black or white strokes in transparent Matplotlib PNGs as you switch themes, including saved outputs. The notebook and exported files keep their original colours.
+- This is a pixel-based approximation. Thin black or white data marks can change too. Opaque plots, SVGs, PNGs without Matplotlib metadata and images over 12 megapixels are left alone.
+
+### Text selection
+
+Liquid Code defaults `editor.roundedSelection` to `false`. VS Code normally masks the inside corners of multiline selections with the editor background. On glass those masks become transparent and expose extra highlighting. An explicit editor setting overrides this default.
 
 ## When VS Code updates
 
