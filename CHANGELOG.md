@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.5
 
 - Text on the current line no longer looks doubled, with a frame around it, when VS Code runs in screen reader mode.
 
