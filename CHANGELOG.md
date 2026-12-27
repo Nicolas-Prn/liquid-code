@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Text on the current line no longer looks doubled, with a frame around it, when VS Code runs in screen reader mode.
+
 ## 1.3.4
 
 - Adapt plots displayed by the Jupyter Notebook Renderer as well as the VS Code built-in renderer.
