@@ -64,6 +64,9 @@
       background-color: transparent !important;
     }
 
+    /* VS Code hides its copy of the text for screen readers and input methods behind the background removed above */
+    .monaco-editor .native-edit-context { opacity: 0; }
+
     .part.titlebar, .part.statusbar, .part.activitybar {
       background-color: transparent !important;
       box-shadow: none !important;

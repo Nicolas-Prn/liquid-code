@@ -25,3 +25,7 @@ test('the rim resets the geometry VS Code gives to its own corner fillers', () =
     assert.ok(rim.includes(`${reset} !important`), reset);
   }
 });
+
+test("hides VS Code's copy of the text, which only the opaque editor background covers otherwise", () => {
+  assert.match(css, /\.monaco-editor \.native-edit-context\s*\{[^}]*opacity:\s*0\s*[;}]/);
+});
